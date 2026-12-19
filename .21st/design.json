@@ -1,0 +1,14 @@
+{
+  "decisions": [
+    {
+      "date": "2026-12-07",
+      "topic": "palette",
+      "choice": "Fournil palette: flour cream paper (#fbf7ee), crust brown ink (#281912), terracotta brand accent (#ba401c) for primary actions, prices and figures, butter yellow (#f9ce6d) for the product ribbon and footer wordmark, sage for the 'open' status. Tokens live in src/tokens.css."
+    },
+    {
+      "date": "2026-12-07",
+      "topic": "controls",
+      "choice": "One button size (48px, pill, 16px semibold). Label nudged down 0.195em to centre Epilogue's cap height."
+    }
+  ]
+}
