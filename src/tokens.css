@@ -1,3 +1,12 @@
+/* Polymath and Engria are licensed typefaces: it is used when installed on the viewer's machine
+ * (local()), or when the .woff2 files are dropped into public/fonts/. Epilogue is the fallback. */
+@font-face { font-family: "Polymath Display"; font-weight: 700; font-display: swap; src: local("Polymath Display Bold"), local("PolymathDisplay-Bold"), url("/fonts/PolymathDisplay-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Polymath Display"; font-weight: 600; font-display: swap; src: local("Polymath Display Semibold"), local("PolymathDisplay-Semibold"), url("/fonts/PolymathDisplay-Semibold.woff2") format("woff2"); }
+@font-face { font-family: "Polymath Text"; font-weight: 400; font-display: swap; src: local("Polymath Text Regular"), local("PolymathText-Regular"), url("/fonts/PolymathText-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Engria"; font-weight: 500; font-display: swap; src: local("Engria Medium"), local("Engria-Medium"), url("/fonts/Engria-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Engria"; font-weight: 700; font-display: swap; src: local("Engria Bold"), local("Engria-Bold"), url("/fonts/Engria-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Polymath Text"; font-weight: 600; font-display: swap; src: local("Polymath Text Semibold"), local("PolymathText-Semibold"), url("/fonts/PolymathText-Semibold.woff2") format("woff2"); }
+
 @theme static {
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
@@ -14,32 +23,35 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --color-error: oklch(52% 0.19 27);
-  --color-success: oklch(50% 0.12 150);
-  /* Fournil palette: flour cream, oat, crust brown, terracotta (the oven), butter, sage (open) */
-  --color-paper: oklch(97.6% 0.013 85);
-  --color-paper-2: oklch(94.6% 0.024 82);
-  --color-paper-3: oklch(91.2% 0.032 80);
-  --color-ink: oklch(23% 0.028 45);
-  --color-ink-2: oklch(37% 0.03 48);
-  --color-muted: oklch(49% 0.03 52);
-  --color-rule: oklch(87.5% 0.025 76);
-  --color-rule-2: oklch(91.5% 0.02 80);
-  --color-accent: oklch(54% 0.165 36);
-  --color-accent-2: oklch(47% 0.15 34);
-  --color-accent-ink: oklch(97.6% 0.013 85);
-  --color-accent-soft: oklch(90% 0.05 55);
-  --color-accent-soft-ink: oklch(35% 0.1 38);
-  --color-butter: oklch(87% 0.125 86);
-  --color-open-soft: oklch(91% 0.06 140);
-  --color-open-ink: oklch(33% 0.08 145);
-  --color-focus: oklch(54% 0.165 36);
-  --font-display: "Epilogue", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-display);
-  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+  --color-error: #be2323;
+  --color-success: #21763c;
+  /* Le Fournil de Quentin: Primary cobalt, Secondary orange, Base 01 off-white, Base 02 charcoal */
+  --color-paper: #fefffc;
+  --color-paper-2: #f3f4f6;
+  --color-paper-3: #e2e3e6;
+  --color-ink: #323232;
+  --color-ink-2: #454545;
+  --color-muted: #585858;
+  --color-rule: #d3d4d8;
+  --color-rule-2: #e9e9e9;
+  --color-accent: #3558e5;
+  --color-accent-2: #2945c4;
+  --color-accent-ink: #fefffc;
+  --color-accent-soft: #dee5fb;
+  --color-accent-soft-ink: #172a7d;
+  --color-secondary: #e37100;
+  --color-secondary-soft: #fce7d3;
+  --color-secondary-ink: #a65300;
+  --color-open-soft: #cdecc6;
+  --color-open-ink: #164019;
+  --color-focus: #3558e5;
+  --font-display: "Polymath Display", "Epilogue", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Polymath Text", "Epilogue", ui-sans-serif, system-ui, sans-serif;
+  /* Engria: the warm serif accent (wordmark, status tags, quotes, newsletter copy) */
+  --font-accent: "Engria", Georgia, "Times New Roman", serif;
   --radius-card: 12px;
   --radius-pill: 999px;
-  --shadow-card: 0 20px 40px oklch(23% 0.028 45 / 0.16);
+  --shadow-card: 0 20px 40px rgb(50 50 50 / 0.14);
   --tracking-display: -0.04em;
 }
 :root {

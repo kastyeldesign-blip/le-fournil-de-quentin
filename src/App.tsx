@@ -3,12 +3,14 @@ import { SmoothScroll } from "@/components/smooth-scroll"
 import { Navbar } from "@/components/sections/navbar"
 import { Hero } from "@/components/sections/hero"
 import { Manifesto } from "@/components/sections/manifesto"
-import { Ticker } from "@/components/sections/ticker"
+import { BreadInfo } from "@/components/sections/bread-info"
 import { Products } from "@/components/sections/products"
 import { SavoirFaire } from "@/components/sections/savoir-faire"
 import { Testimonials } from "@/components/sections/testimonials"
 import { Visit } from "@/components/sections/visit"
+import { Newsletter } from "@/components/sections/newsletter"
 import { Footer } from "@/components/sections/footer"
+import { Curtain } from "@/components/curtain"
 
 export default function App() {
   return (
@@ -22,16 +24,17 @@ export default function App() {
             Aller au contenu
           </a>
           <Navbar />
-          <main id="contenu">
+          {/* The footer slides up over the page like a curtain */}
+          <Curtain footer={<Footer />}>
             <Hero />
+            <Testimonials />
             <Manifesto />
-            <Ticker />
+            <BreadInfo />
             <Products />
             <SavoirFaire />
-            <Testimonials />
             <Visit />
-          </main>
-          <Footer />
+            <Newsletter />
+          </Curtain>
         </div>
       </SmoothScroll>
     </MotionConfig>

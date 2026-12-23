@@ -9,6 +9,7 @@ import {
 import { Menu, X } from "lucide-react"
 import { brand, nav, openStatus } from "@/data"
 import { cn } from "@/lib/utils"
+import { Logo } from "@/components/ui/logo"
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -45,9 +46,9 @@ export function Navbar() {
       />
 
       <motion.header
-        initial={{ y: "-120%" }}
-        animate={{ y: hidden && !open ? "-120%" : "0%" }}
-        transition={{ duration: 0.6, ease, delay: scrolled ? 0 : 1.2 }}
+        initial={{ y: "-170%" }}
+        animate={{ y: hidden && !open ? "-170%" : "0%" }}
+        transition={{ duration: 0.6, ease, delay: scrolled ? 0 : 0.9 }}
         className="fixed inset-x-0 top-0 z-[var(--z-sticky-nav)] px-3 pt-3 md:px-6"
       >
         <nav
@@ -56,15 +57,15 @@ export function Navbar() {
             "mx-auto flex max-w-[calc(var(--container)-var(--gutter))] items-center justify-between gap-4 rounded-full py-2 pr-2 pl-5 transition-[background-color,color,box-shadow] duration-500",
             solid
               ? "bg-paper/90 text-ink shadow-card backdrop-blur-md"
-              : "on-dark text-paper",
+              : "on-dark on-accent text-paper",
           )}
         >
           <a
             href="#top"
-            aria-label="Maison Levain, accueil"
-            className="font-display text-lg font-bold tracking-[var(--tracking-display)] whitespace-nowrap no-underline"
+            aria-label={`${brand.name}, accueil`}
+            className="-my-1 inline-flex items-center no-underline"
           >
-            Maison Levain
+            <Logo className="h-[29px] w-auto" />
           </a>
 
           <ul className="hidden items-center gap-8 text-sm lg:flex">

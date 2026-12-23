@@ -1,65 +1,175 @@
-﻿import { useRef } from "react"
-import { motion, useScroll, useTransform } from "motion/react"
-import { brand, nav } from "@/data"
+﻿// Footer, in the header's art direction: a cobalt field with off-white type that bookends the
+// hero, and a top bar that mirrors the navbar (small loaf logo, open tag, Commander pill,
+// round back-to-top button). Below: the motto, four columns on a hairline rule, the giant
+// "Le Fournil de Quentin" wordmark whose letters rise out of the baseline (behaviour from
+// 21st.dev "Giant Wordmark Footer", https://21st.dev/@kedhareswer/components/kiln-wordmark-footer)
+// and a plain legal row. It slides over the page like a curtain (see components/curtain.tsx).
+
+import { motion, type Variants } from "motion/react"
+import { ArrowUp } from "lucide-react"
+import { brand, fmtTime, hours, nav, openStatus } from "@/data"
+import { Logo } from "@/components/ui/logo"
+import { cn } from "@/lib/utils"
+
+const ease = [0.16, 1, 0.3, 1] as const
+
+const reveal: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  shown: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.8, delay: 0.06 * i, ease } }),
+}
+
+// Each letter rises out of the baseline, one after another
+const letter: Variants = {
+  hidden: { y: "118%" },
+  shown: (i: number) => ({ y: "0%", transition: { duration: 1, delay: 0.2 + i * 0.04, ease } }),
+}
+
+const hoursLines = [
+  ...hours.filter((h) => h.open).map((h) => `${h.label} · ${fmtTime(h.open![0])} – ${fmtTime(h.open![1])}`),
+  ...hours.filter((h) => !h.open).map((h) => `${h.label} · fermé`),
+]
+
+function Column({ title, i, children }: { title: string; i: number; children: React.ReactNode }) {
+  return (
+    <motion.div variants={reveal} custom={i}>
+      <h3 className="mb-3 font-body text-sm font-normal tracking-normal text-paper/80">{title}</h3>
+      {children}
+    </motion.div>
+  )
+}
 
 export function Footer() {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] })
-  const y = useTransform(scrollYProgress, [0, 1], ["60%", "0%"])
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [0, 1])
+  const status = openStatus()
+  const words = brand.name.split(" ")
+  let n = 0
 
   return (
-    <footer ref={ref} className="on-dark overflow-hidden bg-ink text-paper">
-      <div className="wrap grid gap-10 pt-[var(--section-gap-s)] md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
-        <p className="max-w-[22ch] text-[length:var(--text-2xl)] leading-tight font-semibold">
-          Du pain chaud tous les matins, depuis {brand.since}.
-        </p>
-        <div>
-          <p className="mb-3 text-sm text-paper/70">Adresse</p>
-          <p className="leading-relaxed">
-            {brand.address[0]}
-            <br />
-            {brand.address[1]}
-            <br />
-            <a href={brand.phoneHref} className="link">
-              {brand.phone}
+    <motion.footer
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.15 }}
+      className="on-dark on-accent @container relative overflow-hidden bg-accent text-paper shadow-[0_-24px_60px_-20px_rgb(23_42_125/0.35)]"
+    >
+      <div className="wrap pt-8">
+        {/* Bar: mirrors the navbar */}
+        <motion.div variants={reveal} custom={0} className="flex items-center justify-between gap-4">
+          <a href="#top" aria-label={`${brand.name}, accueil`} className="inline-flex no-underline">
+            <Logo className="h-auto w-[96px]" />
+          </a>
+          <div className="flex items-center gap-2">
+            <span role="status" className={cn("tag hidden sm:inline-flex", status.open ? "tag--in" : "tag--out")}>
+              {status.text}
+            </span>
+            <a href={brand.phoneHref} className="btn btn--primary hidden sm:inline-flex">
+              Commander
             </a>
-          </p>
-        </div>
-        <nav aria-label="Pied de page">
-          <p className="mb-3 text-sm text-paper/70">Explorer</p>
-          <ul className="space-y-1.5">
-            {nav.map((n) => (
-              <li key={n.href}>
-                <a href={n.href} className="link">
-                  {n.label}
+            <a href="#top" aria-label="Revenir en haut de la page" className="btn back-top size-12 rounded-full !p-0">
+              <ArrowUp className="size-4" aria-hidden />
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Motto */}
+        <motion.p
+          variants={reveal}
+          custom={1}
+          className="max-w-[min(48cqi,43.3rem)] pt-[clamp(4rem,8.3cqi,7.5rem)] pb-[clamp(3.5rem,6.7cqi,6rem)] font-display text-[clamp(1.75rem,3.55cqi,3.2rem)] leading-[1.25] font-semibold tracking-normal"
+        >
+          Du pain chaud tous les matins, depuis {brand.since}.
+        </motion.p>
+
+        {/* Four columns on a hairline rule */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-paper/35 pt-7 md:grid-cols-4 md:gap-x-12">
+          <Column title="Adresse" i={2}>
+            <p className="leading-relaxed">
+              {brand.address[0]}
+              <br />
+              {brand.address[1]}
+              <br />
+              <a href={brand.phoneHref} className="link sweep">
+                {brand.phone}
+              </a>
+            </p>
+          </Column>
+          <Column title="Horaires" i={3}>
+            <ul className="space-y-0.5 leading-relaxed">
+              {hoursLines.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </Column>
+          <Column title="Explorer" i={4}>
+            <nav aria-label="Pied de page">
+              <ul className="space-y-1.5">
+                {nav.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className="link sweep">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </Column>
+          <Column title="Suivre" i={5}>
+            <ul className="space-y-1.5">
+              <li>
+                <a href={brand.instagram} target="_blank" rel="noreferrer" className="link sweep">
+                  Instagram
                 </a>
               </li>
-            ))}
-            <li>
-              <a href={brand.instagram} target="_blank" rel="noreferrer" className="link">
-                Instagram
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
+              <li>
+                <a href="#newsletter" className="link sweep">
+                  Newsletter
+                </a>
+              </li>
+            </ul>
+          </Column>
+        </div>
 
-      <motion.p
-        aria-hidden
-        style={{ y, opacity }}
-        className="wrap mt-16 font-display text-butter text-[clamp(3rem,13.6vw,12.25rem)] leading-[0.85] font-bold tracking-[var(--tracking-display)] whitespace-nowrap select-none"
-      >
-        Maison Levain
-      </motion.p>
+        {/* Giant wordmark: spans the content box exactly (143.7px at 1440, as in Figma) */}
+        <p
+          aria-hidden
+          className="mt-[clamp(3.5rem,6.7cqi,6rem)] font-display text-[min(calc((100cqi_-_2_*_var(--gutter))_*_0.1093),8.97rem)] leading-[0.85] font-bold tracking-normal whitespace-nowrap select-none"
+        >
+          {words.map((w, wi) => (
+            <span key={wi}>
+              {wi > 0 && " "}
+              <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+                {[...w].map((ch) => {
+                  const i = n++
+                  return (
+                    <motion.span key={i} variants={letter} custom={i} className="inline-block">
+                      {ch}
+                    </motion.span>
+                  )
+                })}
+              </span>
+            </span>
+          ))}
+        </p>
 
-      <div className="wrap mt-8 flex flex-col gap-2 border-t border-paper/15 py-6 text-sm text-paper/70 md:flex-row md:gap-8">
-        <span>© {new Date().getFullYear()} {brand.name}</span>
-        <a href="#top" className="link">
-          Mentions légales
-        </a>
-        <span className="md:ml-auto">Photographies : Unsplash</span>
+        {/* Legal row on a hairline */}
+        <motion.div
+          variants={reveal}
+          custom={7}
+          className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-paper/35 pt-5 pb-8 text-sm"
+        >
+          <span>
+            © {new Date().getFullYear()} {brand.name}
+          </span>
+          <span className="min-w-0 flex-1 basis-full text-paper/85 md:basis-auto">
+            Boulangerie artisanale — levain naturel — farines T80 &amp; T150
+          </span>
+          <span className="flex flex-wrap items-center gap-x-6 gap-y-1 whitespace-nowrap text-paper/90">
+            <a href="#top" className="link sweep">
+              Mentions légales
+            </a>
+            <span aria-hidden>—</span>
+            <span>Photographies : Unsplash</span>
+          </span>
+        </motion.div>
       </div>
-    </footer>
+    </motion.footer>
   )
 }

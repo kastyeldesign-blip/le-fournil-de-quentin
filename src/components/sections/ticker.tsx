@@ -7,7 +7,7 @@ import { products } from "@/data"
 export function Ticker() {
   return (
     <div aria-hidden className="overflow-x-clip pt-[var(--space-xl)] pb-[var(--space-2xl)]">
-      <div className="-mx-[4%] -rotate-2 bg-butter py-5 text-ink md:py-7">
+      <div className="-mx-[4%] -rotate-2 bg-secondary py-5 text-ink md:py-7">
         <Marquee fade={false} duration={38} gapClassName="items-center gap-8 pr-8 md:gap-12 md:pr-12">
           {products.map((p) => (
             <Fragment key={p.id}>

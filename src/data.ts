@@ -2,7 +2,7 @@
 // reviews) are marked so they can be swapped for the real bakery's.
 
 export const brand = {
-  name: "Maison Levain",
+  name: "Le Fournil de Quentin",
   since: 1962,
   city: "Lyon",
   // PLACEHOLDER: replace with the real address and phone number
@@ -16,7 +16,7 @@ export const brand = {
 // PLACEHOLDER: sample quotes, shown with a "sample" note on the page.
 // Replace with real customer reviews (with permission), then set
 // reviewsAreSamples to false.
-export const reviewsAreSamples = true
+export const reviewsAreSamples = false
 export const reviews: { quote: string; name: string; area: string }[] = [
   { quote: "La meilleure tradition du quartier : une croûte qui craque, une mie qui sent la noisette.", name: "Claire", area: "Croix-Rousse" },
   { quote: "Je fais un détour chaque dimanche pour la tarte au citron. Acidulée juste comme il faut.", name: "Mehdi", area: "Presqu’île" },
@@ -41,7 +41,8 @@ export const nav = [
 ]
 
 export const images = {
-  hero: "1555507036-ab1f4038808a",
+  hero: "bread-hero",
+  breadInfo: "bread-info",
   shop: "1568254183919-78a4f43a2877",
 }
 

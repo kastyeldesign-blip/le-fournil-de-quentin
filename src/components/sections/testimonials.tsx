@@ -7,7 +7,7 @@ type Review = (typeof reviews)[number]
 function ReviewCard({ review }: { review: Review }) {
   return (
     <figure className="flex w-[300px] shrink-0 flex-col justify-between rounded-card border border-rule bg-paper p-7 md:w-[380px]">
-      <blockquote className="text-lg leading-snug font-semibold">« {review.quote} »</blockquote>
+      <blockquote className="font-accent text-lg leading-snug font-medium">« {review.quote} »</blockquote>
       <figcaption className="mt-8 text-sm text-ink-2">
         {review.name}, {review.area}
       </figcaption>
@@ -24,10 +24,10 @@ export function Testimonials() {
     <section
       id="avis"
       aria-labelledby="avis-title"
-      className="overflow-hidden pt-[var(--section-gap)]"
+      className="overflow-hidden py-[var(--section-gap)]"
     >
       <div className="wrap mb-[var(--head-gap)]">
-        <TextReveal as="h2" id="avis-title" text="Ce qu’en disent nos voisins" />
+        <TextReveal as="h2" id="avis-title" text="Ce qu’en disent nos clients" />
         {reviewsAreSamples && (
           <p className="mt-4 text-sm text-muted">
             Exemples d’avis, à remplacer par ceux de vos clients.
