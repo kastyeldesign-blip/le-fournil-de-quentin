@@ -25,7 +25,7 @@ export function Hero() {
     <section
       ref={ref}
       id="top"
-      className="on-dark on-accent relative h-svh min-h-[640px] overflow-hidden bg-accent text-paper"
+      className="on-dark on-accent relative flex h-svh min-h-[640px] flex-col overflow-hidden bg-accent text-paper md:block"
     >
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
@@ -41,11 +41,13 @@ export function Hero() {
       </motion.div>
 
       {/* The loaf pops up from below the fold with an easy ease, over the end of the
-          headline (as in the Figma), then drifts down and turns as the page scrolls */}
-      <div className="pointer-events-none absolute inset-0 mx-auto max-w-[var(--container)]">
+          headline (as in the Figma), then drifts down and turns as the page scrolls.
+          On phones the page is a column and the loaf fills the space between the headline
+          and the intro, so it never runs under the text, whatever the screen height. */}
+      <div className="pointer-events-none relative min-h-0 w-full flex-1 py-6 md:absolute md:inset-0 md:mx-auto md:max-w-[var(--container)] md:py-0">
         <motion.div
           style={{ y: breadY, rotate: breadRotate }}
-          className="absolute top-[38%] left-1/2 w-[118vw] -translate-x-1/2 md:top-[31.5%] md:left-[25.5%] md:w-[69%] md:translate-x-0"
+          className="flex h-full justify-center md:absolute md:top-[31.5%] md:left-[25.5%] md:block md:h-auto md:w-[69%]"
         >
           <motion.img
             src="./images/bread-hero.webp"
@@ -53,7 +55,7 @@ export function Hero() {
             width={1986}
             height={2242}
             fetchPriority="high"
-            className="w-full"
+            className="h-full w-auto max-w-[86vw] object-contain md:h-auto md:w-full md:max-w-none"
             initial={{ y: "58%", rotate: 6 }}
             animate={{ y: "0%", rotate: 0 }}
             transition={{ duration: 1.5, delay: 0.25, ease: easyEase }}
@@ -63,7 +65,7 @@ export function Hero() {
 
       <motion.div
         style={{ opacity: contentOpacity }}
-        className="wrap absolute inset-x-0 bottom-0 flex flex-col gap-8 pb-12 md:flex-row md:items-end md:justify-between md:pb-16"
+        className="wrap relative flex flex-col md:absolute md:inset-x-0 md:bottom-0 gap-8 pb-12 md:flex-row md:items-end md:justify-between md:pb-16"
       >
         <motion.div
           initial={{ opacity: 0, y: 16 }}

@@ -64,7 +64,7 @@ export function Newsletter() {
     >
       <div
         ref={ref}
-        className="on-dark on-accent relative isolate overflow-hidden rounded-[32px] bg-accent px-6 pt-20 pb-[min(62vw,280px)] text-paper md:px-16 md:pt-[104px] md:pb-[120px]"
+        className="on-dark on-accent relative isolate overflow-hidden rounded-[32px] bg-accent px-6 py-16 text-paper md:px-16 md:pt-[104px] md:pb-[120px]"
       >
         {/* Bread slices, upside down, out of the left edge */}
         <motion.div
@@ -85,11 +85,11 @@ export function Newsletter() {
           />
         </motion.div>
 
-        {/* Loaf rising out of the bottom-right corner */}
+        {/* Loaf rising out of the bottom-right corner (desktop only: on phones it would only peek in) */}
         <motion.div
           aria-hidden
           style={{ y: loafY }}
-          className="pointer-events-none absolute right-[-18%] bottom-[-14%] -z-10 w-[78%] max-w-[420px] md:max-w-none md:top-[57.4%] md:right-auto md:bottom-auto md:left-[58.8%] md:w-[48.1%]"
+          className="pointer-events-none absolute top-[57.4%] left-[58.8%] -z-10 hidden w-[48.1%] md:block"
         >
           <motion.img
             src="./images/nl-loaf.webp"
@@ -195,11 +195,11 @@ export function Newsletter() {
 
           <motion.ul
             {...fadeUp(0.5)}
-            className="-mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-paper/85"
+            className="-mt-4 flex flex-col items-center gap-y-1.5 text-sm text-paper/85 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-5"
           >
             {["1 e-mail par mois", "Recettes & coulisses", "Désinscription en un clic"].map((item, i) => (
               <li key={item} className="flex items-center gap-5">
-                {i > 0 && <span aria-hidden className="size-1 rounded-full bg-paper/60" />}
+                {i > 0 && <span aria-hidden className="hidden size-1 rounded-full bg-paper/60 sm:block" />}
                 {item}
               </li>
             ))}
