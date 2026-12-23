@@ -2,6 +2,7 @@ import { useRef } from "react"
 import { motion, useScroll, useTransform } from "motion/react"
 import { ArrowDown } from "lucide-react"
 import { TextReveal } from "@/components/ui/text-reveal"
+import { useMediaQuery } from "@/hooks/use-media-query"
 
 const ease = [0.22, 1, 0.36, 1] as const
 /** Easy ease (in and out, no overshoot), weighted so it gets moving sooner and lands softly */
@@ -16,6 +17,8 @@ export function Hero() {
     const h = ref.current?.offsetHeight || window.innerHeight
     return Math.min(Math.max(v / h, 0), 1)
   })
+  // Desktop only: on phones the drift and turn made the loaf look like it was growing
+  const desktop = useMediaQuery("(min-width: 768px)")
   const breadY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"])
   const breadRotate = useTransform(scrollYProgress, [0, 1], [0, 7])
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "45%"])
@@ -46,7 +49,7 @@ export function Hero() {
           it) and reaches up over the end of the headline, as on desktop. */}
       <div className="pointer-events-none relative -mt-[clamp(1.75rem,5.2svh,3.5rem)] min-h-0 w-full flex-1 pb-4 md:absolute md:mt-0 md:inset-0 md:mx-auto md:max-w-[var(--container)] md:py-0">
         <motion.div
-          style={{ y: breadY, rotate: breadRotate }}
+          style={desktop ? { y: breadY, rotate: breadRotate } : undefined}
           className="flex h-full translate-x-[5%] justify-center md:absolute md:translate-x-0 md:top-[31.5%] md:left-[25.5%] md:block md:h-auto md:w-[69%]"
         >
           <motion.img
