@@ -5,6 +5,7 @@
 // 21st.dev "Giant Wordmark Footer", https://21st.dev/@kedhareswer/components/kiln-wordmark-footer)
 // and a plain legal row. It slides over the page like a curtain (see components/curtain.tsx).
 
+import { useLayoutEffect, useRef } from "react"
 import { motion, type Variants } from "motion/react"
 import { ArrowUp } from "lucide-react"
 import { brand, fmtTime, hours, nav, openStatus } from "@/data"
@@ -29,6 +30,44 @@ const hoursLines = [
   ...hours.filter((h) => !h.open).map((h) => `${h.label} · fermé`),
 ]
 
+/**
+ * Fits a nowrap line of text to its box width, whatever font it ends up in. Visitors without
+ * Polymath (most phones) get Epilogue, about 15% wider, which used to run off the screen.
+ * On phones it fills 92% of the width so it sits a touch inside the margins.
+ */
+function useFitWidth<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let lastWidth = -1
+    const fit = () => {
+      const box = el.clientWidth
+      if (!box || box === lastWidth) return
+      lastWidth = box
+      el.style.fontSize = ""
+      const base = parseFloat(getComputedStyle(el).fontSize)
+      const share = window.matchMedia("(min-width: 768px)").matches ? 1 : 0.92
+      // width of the text itself (widest line), not of the box
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      const text = range.getBoundingClientRect().width
+      if (!text) return
+      const target = (base * box * share) / text
+      el.style.fontSize = `${Math.min(target, 143.5).toFixed(2)}px`
+    }
+    fit()
+    document.fonts?.ready.then(() => {
+      lastWidth = -1
+      fit()
+    })
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return ref
+}
+
 function Column({ title, i, children }: { title: string; i: number; children: React.ReactNode }) {
   return (
     <motion.div variants={reveal} custom={i}>
@@ -41,6 +80,7 @@ function Column({ title, i, children }: { title: string; i: number; children: Re
 export function Footer() {
   const status = openStatus()
   const words = brand.name.split(" ")
+  const markRef = useFitWidth<HTMLParagraphElement>()
   let n = 0
 
   return (
@@ -127,11 +167,13 @@ export function Footer() {
           </Column>
         </div>
 
-        {/* Giant wordmark: spans the content box exactly (143.7px at 1440, as in Figma). On phones
-            it splits into "Le Fournil" / "de Quentin" so it stays big: the wider line fills the width. */}
+        {/* Giant wordmark: spans the content box (143.7px at 1440, as in Figma). On phones it
+            splits into "Le Fournil" / "de Quentin" so it stays big. The CSS size is a first guess;
+            useFitWidth then measures the font that actually loaded and fits it to the width. */}
         <p
+          ref={markRef}
           aria-hidden
-          className="mt-[clamp(3.5rem,6.7cqi,6rem)] font-display text-[calc((100cqi_-_2_*_var(--gutter))_*_0.2050)] md:text-[min(calc((100cqi_-_2_*_var(--gutter))_*_0.1093),8.97rem)] leading-[0.85] font-bold tracking-normal whitespace-nowrap select-none"
+          className="mt-[clamp(3.5rem,6.7cqi,6rem)] font-display text-[calc((100cqi_-_2_*_var(--gutter))_*_0.17)] md:text-[min(calc((100cqi_-_2_*_var(--gutter))_*_0.093),8.97rem)] leading-[0.85] font-bold tracking-normal whitespace-nowrap select-none"
         >
           {words.map((w, wi) => (
             <span key={wi}>
