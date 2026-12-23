@@ -36,18 +36,18 @@ export function Hero() {
           trigger="mount"
           delay={0.15}
           text={"Le pain bio,\ncomme à l’aube."}
-          className="max-w-none text-center text-[clamp(3rem,8.9vw,8rem)] leading-[0.95]"
+          className="max-w-none text-center text-[10.4vw] md:text-[clamp(3rem,8.9vw,8rem)] leading-[0.95]"
         />
       </motion.div>
 
       {/* The loaf pops up from below the fold with an easy ease, over the end of the
           headline (as in the Figma), then drifts down and turns as the page scrolls.
-          On phones the page is a column and the loaf fills the space between the headline
-          and the intro, so it never runs under the text, whatever the screen height. */}
-      <div className="pointer-events-none relative min-h-0 w-full flex-1 py-6 md:absolute md:inset-0 md:mx-auto md:max-w-[var(--container)] md:py-0">
+          On phones the page is a column: the loaf fills the space down to the intro (never under
+          it) and reaches up over the end of the headline, as on desktop. */}
+      <div className="pointer-events-none relative -mt-[clamp(1.75rem,5.2svh,3.5rem)] min-h-0 w-full flex-1 pb-4 md:absolute md:mt-0 md:inset-0 md:mx-auto md:max-w-[var(--container)] md:py-0">
         <motion.div
           style={{ y: breadY, rotate: breadRotate }}
-          className="flex h-full justify-center md:absolute md:top-[31.5%] md:left-[25.5%] md:block md:h-auto md:w-[69%]"
+          className="flex h-full translate-x-[5%] justify-center md:absolute md:translate-x-0 md:top-[31.5%] md:left-[25.5%] md:block md:h-auto md:w-[69%]"
         >
           <motion.img
             src="./images/bread-hero.webp"
@@ -55,7 +55,7 @@ export function Hero() {
             width={1986}
             height={2242}
             fetchPriority="high"
-            className="h-full w-auto max-w-[86vw] object-contain md:h-auto md:w-full md:max-w-none"
+            className="h-full w-auto max-w-[115vw] object-contain md:h-auto md:w-full md:max-w-none"
             initial={{ y: "58%", rotate: 6 }}
             animate={{ y: "0%", rotate: 0 }}
             transition={{ duration: 1.5, delay: 0.25, ease: easyEase }}
