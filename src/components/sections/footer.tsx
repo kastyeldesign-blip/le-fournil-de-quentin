@@ -127,13 +127,15 @@ export function Footer() {
           </Column>
         </div>
 
-        {/* Giant wordmark: spans the content box exactly (143.7px at 1440, as in Figma) */}
+        {/* Giant wordmark: spans the content box exactly (143.7px at 1440, as in Figma). On phones
+            it splits into "Le Fournil" / "de Quentin" so it stays big: the wider line fills the width. */}
         <p
           aria-hidden
-          className="mt-[clamp(3.5rem,6.7cqi,6rem)] font-display text-[min(calc((100cqi_-_2_*_var(--gutter))_*_0.1093),8.97rem)] leading-[0.85] font-bold tracking-normal whitespace-nowrap select-none"
+          className="mt-[clamp(3.5rem,6.7cqi,6rem)] font-display text-[calc((100cqi_-_2_*_var(--gutter))_*_0.2050)] md:text-[min(calc((100cqi_-_2_*_var(--gutter))_*_0.1093),8.97rem)] leading-[0.85] font-bold tracking-normal whitespace-nowrap select-none"
         >
           {words.map((w, wi) => (
             <span key={wi}>
+              {wi === 2 && <br className="md:hidden" />}
               {wi > 0 && " "}
               <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
                 {[...w].map((ch) => {
