@@ -54,7 +54,7 @@ function useFitWidth<T extends HTMLElement>() {
       const text = range.getBoundingClientRect().width
       if (!text) return
       const target = (base * box * share) / text
-      el.style.fontSize = `${Math.min(target, 143.5).toFixed(2)}px`
+      el.style.fontSize = `${target.toFixed(2)}px`
     }
     fit()
     document.fonts?.ready.then(() => {
@@ -88,9 +88,9 @@ export function Footer() {
       initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.15 }}
-      className="on-dark on-accent @container relative overflow-hidden bg-accent text-paper shadow-[0_-24px_60px_-20px_rgb(23_42_125/0.35)]"
+      className="on-dark on-accent @container relative flex min-h-svh flex-col overflow-hidden bg-accent text-paper shadow-[0_-24px_60px_-20px_rgb(23_42_125/0.35)]"
     >
-      <div className="wrap pt-8">
+      <div className="wrap flex flex-1 flex-col pt-8">
         {/* Bar: mirrors the navbar */}
         <motion.div variants={reveal} custom={0} className="flex items-center justify-between gap-4">
           <a href="#top" aria-label={`${brand.name}, accueil`} className="inline-flex no-underline">
@@ -167,17 +167,18 @@ export function Footer() {
           </Column>
         </div>
 
-        {/* Giant wordmark: spans the content box (143.7px at 1440, as in Figma). On phones it
+        {/* Giant wordmark: spans the screen width minus the gutters, whatever the device (143.7px
+            at 1440, as in Figma), and sits at the bottom of a footer at least one screen tall. On phones it
             splits into "Le Fournil" / "de Quentin" so it stays big. The CSS size is a first guess;
             useFitWidth then measures the font that actually loaded and fits it to the width. */}
         <p
           ref={markRef}
           aria-hidden
-          className="mt-[clamp(3.5rem,6.7cqi,6rem)] font-display text-[calc((100cqi_-_2_*_var(--gutter))_*_0.17)] md:text-[min(calc((100cqi_-_2_*_var(--gutter))_*_0.093),8.97rem)] leading-[0.85] font-bold tracking-normal whitespace-nowrap select-none"
+          className="relative left-1/2 mt-auto w-[calc(100cqi_-_2*var(--gutter))] -translate-x-1/2 pt-[clamp(3.5rem,6.7cqi,6rem)] font-display text-[calc((100cqi_-_2_*_var(--gutter))_*_0.17)] md:text-[calc((100cqi_-_2_*_var(--gutter))_*_0.093)] leading-[0.85] font-bold tracking-normal whitespace-nowrap select-none"
         >
           {words.map((w, wi) => (
             <span key={wi}>
-              {wi === 2 && <br className="md:hidden" />}
+              {wi === 2 && <br className="md:landscape:hidden" />}
               {wi > 0 && " "}
               <span className="-mt-[0.25em] inline-block overflow-hidden pt-[0.25em] pb-[0.12em] align-bottom">
                 {[...w].map((ch) => {
