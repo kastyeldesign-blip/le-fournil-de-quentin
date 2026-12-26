@@ -179,7 +179,7 @@ export function Footer() {
             <span key={wi}>
               {wi === 2 && <br className="md:hidden" />}
               {wi > 0 && " "}
-              <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+              <span className="-mt-[0.25em] inline-block overflow-hidden pt-[0.25em] pb-[0.12em] align-bottom">
                 {[...w].map((ch) => {
                   const i = n++
                   return (
