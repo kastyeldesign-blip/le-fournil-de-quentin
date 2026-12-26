@@ -54,16 +54,28 @@ function useFitWidth<T extends HTMLElement>() {
       const text = range.getBoundingClientRect().width
       if (!text) return
       const target = (base * box * share) / text
-      el.style.fontSize = `${target.toFixed(2)}px`
+      // on landscape screens keep it from getting so tall that the footer outgrows the screen
+      const capped = window.matchMedia("(orientation: landscape)").matches
+        ? Math.min(target, window.innerHeight * 0.16)
+        : target
+      el.style.fontSize = `${capped.toFixed(2)}px`
     }
     fit()
     document.fonts?.ready.then(() => {
       lastWidth = -1
       fit()
     })
+    const onResize = () => {
+      lastWidth = -1
+      fit()
+    }
+    window.addEventListener("resize", onResize)
     const ro = new ResizeObserver(fit)
     ro.observe(el)
-    return () => ro.disconnect()
+    return () => {
+      ro.disconnect()
+      window.removeEventListener("resize", onResize)
+    }
   }, [])
   return ref
 }
@@ -90,7 +102,7 @@ export function Footer() {
       viewport={{ once: true, amount: 0.15 }}
       className="on-dark on-accent @container relative flex min-h-svh flex-col overflow-hidden bg-accent text-paper shadow-[0_-24px_60px_-20px_rgb(23_42_125/0.35)]"
     >
-      <div className="wrap flex flex-1 flex-col pt-8">
+      <div className="wrap flex flex-1 flex-col pt-[min(2rem,4svh)]">
         {/* Bar: mirrors the navbar */}
         <motion.div variants={reveal} custom={0} className="flex items-center justify-between gap-4">
           <a href="#top" aria-label={`${brand.name}, accueil`} className="inline-flex no-underline">
@@ -113,13 +125,13 @@ export function Footer() {
         <motion.p
           variants={reveal}
           custom={1}
-          className="max-w-[min(48cqi,43.3rem)] pt-[clamp(4rem,8.3cqi,7.5rem)] pb-[clamp(3.5rem,6.7cqi,6rem)] font-display text-[clamp(1.75rem,3.55cqi,3.2rem)] leading-[1.25] font-semibold tracking-normal"
+          className="max-w-[min(48cqi,43.3rem)] pt-[min(clamp(4rem,8.3cqi,7.5rem),9svh)] pb-[min(clamp(3.5rem,6.7cqi,6rem),7svh)] font-display text-[min(clamp(1.75rem,3.55cqi,3.2rem),5.4svh)] leading-[1.25] font-semibold tracking-normal"
         >
           Du pain chaud tous les matins, depuis {brand.since}.
         </motion.p>
 
         {/* Four columns on a hairline rule */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-paper/35 pt-7 md:grid-cols-4 md:gap-x-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-paper/35 pt-[min(1.75rem,3svh)] md:grid-cols-4 md:gap-x-12">
           <Column title="Adresse" i={2}>
             <p className="leading-relaxed">
               {brand.address[0]}
@@ -174,7 +186,7 @@ export function Footer() {
         <p
           ref={markRef}
           aria-hidden
-          className="relative left-1/2 mt-auto w-[calc(100cqi_-_2*var(--gutter))] -translate-x-1/2 pt-[clamp(3.5rem,6.7cqi,6rem)] font-display text-[calc((100cqi_-_2_*_var(--gutter))_*_0.17)] md:text-[calc((100cqi_-_2_*_var(--gutter))_*_0.093)] leading-[0.85] font-bold tracking-normal whitespace-nowrap select-none"
+          className="relative left-1/2 mt-auto w-[calc(100cqi_-_2*var(--gutter))] -translate-x-1/2 pt-[min(clamp(3.5rem,6.7cqi,6rem),7svh)] font-display text-[calc((100cqi_-_2_*_var(--gutter))_*_0.17)] md:text-[calc((100cqi_-_2_*_var(--gutter))_*_0.093)] leading-[0.85] font-bold tracking-normal whitespace-nowrap select-none"
         >
           {words.map((w, wi) => (
             <span key={wi}>
@@ -198,7 +210,7 @@ export function Footer() {
         <motion.div
           variants={reveal}
           custom={7}
-          className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-paper/35 pt-5 pb-8 text-sm"
+          className="mt-[min(2.5rem,4svh)] flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-paper/35 pt-[min(1.25rem,2.5svh)] pb-[min(2rem,4svh)] text-sm"
         >
           <span>
             © {new Date().getFullYear()} {brand.name}
